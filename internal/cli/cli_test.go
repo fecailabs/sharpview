@@ -103,6 +103,16 @@ func TestVersionFlag(t *testing.T) {
 	}
 }
 
+func TestVersionFlagWithoutMode(t *testing.T) {
+	code, stdout, _ := runCLI([]string{"-version"})
+	if code != 0 {
+		t.Fatalf("exit = %d, want 0", code)
+	}
+	if strings.TrimSpace(stdout) != "sharpview 0.1.0" {
+		t.Fatalf("stdout = %q", stdout)
+	}
+}
+
 func rootDSEServer() *fakesrv.Server {
 	return fakesrv.Start([]message.Entry{
 		{

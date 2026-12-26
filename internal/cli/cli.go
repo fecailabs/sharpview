@@ -119,11 +119,19 @@ func parse(args []string, stderr io.Writer) (*config, string, int) {
 	fs.BoolVar(&cfg.quiet, "q", false, "suppress banner")
 	fs.BoolVar(&cfg.nocolor, "nc", false, "disable colors")
 	fs.BoolVar(&cfg.version, "version", false, "print version")
-	if err := fs.Parse(args[1:]); err != nil {
-		fmt.Fprintf(stderr, "usage: sharpview <mode> [flags], see README\n")
-		return nil, "", 2
+	mode := ""
+	if strings.HasPrefix(args[0], "-") {
+		if err := fs.Parse(args); err != nil {
+			fmt.Fprintf(stderr, "usage: sharpview <mode> [flags], see README\n")
+			return nil, "", 2
+		}
+	} else {
+		mode = args[0]
+		if err := fs.Parse(args[1:]); err != nil {
+			fmt.Fprintf(stderr, "usage: sharpview <mode> [flags], see README\n")
+			return nil, "", 2
+		}
 	}
-	mode := args[0]
 	if cfg.version {
 		return cfg, mode, 0
 	}
