@@ -149,6 +149,10 @@ func DecodeMessage(data []byte) (int, ber.Element, error) {
 	if err != nil {
 		return 0, ber.Element{}, fmt.Errorf("ldap message: %w", err)
 	}
+	return DecodeMessageElement(env)
+}
+
+func DecodeMessageElement(env ber.Element) (int, ber.Element, error) {
 	if err := ber.WantTag(ber.TagSequence, env); err != nil {
 		return 0, ber.Element{}, err
 	}

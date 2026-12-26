@@ -93,7 +93,7 @@ func (s *Server) handle(conn net.Conn) {
 		if err != nil {
 			return
 		}
-		id, op, err := message.DecodeMessage(el.Content)
+		id, op, err := message.DecodeMessageElement(el)
 		if err != nil {
 			return
 		}
